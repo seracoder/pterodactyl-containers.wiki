@@ -19,7 +19,6 @@ mkdir /srv/app;
 cd /srv/app;
 git clone https://github.com/seracoder/pterodactyl-docker pterodactyl;
 cd pterodactyl;
-
 ```
 
 ## Create the Project
