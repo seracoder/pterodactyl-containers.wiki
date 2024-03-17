@@ -17,7 +17,7 @@ While git is not required to download, it does make it easier to download and st
 ```
 mkdir /srv/app;
 cd /srv/app;
-git clone https://github.com/seracoder/pterodactyl-docker pterodactyl;
+git clone https://github.com/seracoder/pterodactyl-containers pterodactyl;
 cd pterodactyl;
 ```
 
