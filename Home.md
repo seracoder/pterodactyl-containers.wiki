@@ -67,3 +67,26 @@ For the first startup, just run this command:  `docker-compose up -d`.
 To create a user for pterodactyl, you can issue this command:  `bin/artisan p:user:make`
 
 To setup the daemon, make the daemon configuration within the web panel, copy the configuration to  `conf.d/daemon/config.yml`. The daemon container should be able to detect the configuration and start wings.
+
+## Docker Network Pool Issue
+
+The reason for this issue to happen is that Pterodactyl Daemon tries to create a network under ip 172.18.x.x which have been already occupied by another work. To fix this you can add the config below to your node connection `config.yml`. If the problem doesn't get fixed then just change the ip address to a address that is not assinged to any other network.
+```yaml
+docker:
+  network:
+    interface: 172.24.0.1 # replaced from 172.18...
+    dns:
+    - 1.1.1.1
+    - 1.0.0.1
+    name: pterodactyl_nw
+    ispn: false
+    driver: ""
+    network_mode: pterodactyl_nw
+    is_internal: false
+    enable_icc: true
+    network_mtu: 1500
+    interfaces:
+      v4:
+        subnet: 172.24.0.0/16 # replaced from 172.18...
+        gateway: 172.24.0.1 # replaced from 172.18...
+```
